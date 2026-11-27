@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Feliz cumpleaños, Juan!</title>
+  <meta name="description" content="Una tarjeta de cumpleaños interactiva para Juan.">
+  <meta name="theme-color" content="#1b1140">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Fondo y efectos -->
+  <div class="bg" aria-hidden="true"></div>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="balloons" id="balloons" aria-hidden="true"></div>
+
+  <main id="app">
+    <!-- ESCENA 1: Sorpresa -->
+    <section class="scene scene-intro is-active" id="sceneIntro" aria-labelledby="introTitle">
+      <h1 class="intro-title" id="introTitle">🎁 ¡Juan, tienes una sorpresa especial!</h1>
+
+      <div class="envelope-wrap">
+        <div class="envelope-glow" aria-hidden="true"></div>
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Sobre de sorpresa. Presiona para abrirlo.">
+          <div class="env-back"></div>
+          <div class="env-letter">
+            <span class="env-letter-text">Para Juan</span>
+          </div>
+          <div class="env-front"></div>
+          <div class="env-flap"></div>
+          <div class="env-seal" aria-hidden="true">💛</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-open" id="btnOpen" type="button">💌 Abrir mi sorpresa</button>
+    </section>
+
+    <!-- ESCENA 3: Tarjeta principal -->
+    <section class="scene scene-card" id="sceneCard" aria-labelledby="cardTitle" hidden>
+      <article class="card">
+        <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+        <figure class="photo-frame">
+          <div class="photo-ring">
+            <img src="./juan.png" alt="Fotografía de Juan" class="photo" width="231" height="283">
+          </div>
+          <span class="photo-badge" aria-hidden="true">🎂</span>
+        </figure>
+
+        <h2 class="card-title" id="cardTitle"><span class="title-emoji" aria-hidden="true">🎉</span> <span class="title-text">¡Feliz cumpleaños, Juan!</span> <span class="title-emoji" aria-hidden="true">🎂</span></h2>
+
+        <div class="dedication" id="dedication">
+          <p class="line">¡Feliz cumpleaños, Juan!</p>
+          <p class="line">Que este nuevo año de vida esté lleno de felicidad, salud, oportunidades y momentos inolvidables.</p>
+          <p class="line">Que nunca te falten los sueños por cumplir, las personas especiales que te acompañan y las razones para sonreír.</p>
+          <p class="line">Hoy celebramos tu vida y todos los momentos maravillosos que están por venir.</p>
+          <p class="line line-strong">¡Disfruta muchísimo tu día!</p>
+        </div>
+
+        <!-- Controles -->
+        <div class="controls" id="controls">
+          <div class="player" role="group" aria-label="Controles de música">
+            <div class="eq" id="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <span class="player-status" id="playerStatus" aria-live="polite">Música en pausa</span>
+            <button class="btn-icon" id="btnPlay" type="button" aria-label="Reproducir música">▶️</button>
+            <button class="btn-icon" id="btnPause" type="button" aria-label="Pausar música">⏸️</button>
+            <button class="btn-icon" id="btnMute" type="button" aria-label="Silenciar música" aria-pressed="false">🔊</button>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-secondary" id="btnReplay" type="button">🔁 Repetir sorpresa</button>
+            <button class="btn btn-secondary" id="btnShare" type="button">📤 Compartir tarjeta</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <audio id="musica" src="./Rey.mp3" preload="metadata" loop></audio>
+
+  <script src="./script.js"></script>
+</body>
+</html>
